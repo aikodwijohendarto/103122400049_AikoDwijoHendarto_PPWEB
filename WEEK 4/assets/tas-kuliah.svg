@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#f3f4f6"/><path d="M260 175 Q260 95 400 95 Q540 95 540 175" fill="none" stroke="#1f2937" stroke-width="30"/>
+<rect x="190" y="155" width="420" height="270" rx="35" fill="#374151"/><rect x="235" y="205" width="330" height="170" rx="20" fill="#6b7280"/>
+<rect x="330" y="235" width="140" height="55" rx="12" fill="#9ca3af"/>
+<text x="400" y="465" text-anchor="middle" font-family="Arial" font-size="36" font-weight="bold" fill="#1f2937">Tas Kuliah</text>
+</svg>

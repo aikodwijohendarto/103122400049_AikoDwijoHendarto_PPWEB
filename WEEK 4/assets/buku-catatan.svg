@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#eef6ff"/><rect x="280" y="70" width="240" height="350" rx="18" fill="#2563eb"/>
+<rect x="305" y="95" width="190" height="300" rx="8" fill="white"/><line x1="330" y1="160" x2="470" y2="160" stroke="#93c5fd" stroke-width="8"/>
+<line x1="330" y1="205" x2="470" y2="205" stroke="#93c5fd" stroke-width="8"/><line x1="330" y1="250" x2="450" y2="250" stroke="#93c5fd" stroke-width="8"/>
+<text x="400" y="465" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#1e3a8a">Buku Catatan</text>
+</svg>
