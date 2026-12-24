@@ -43,7 +43,12 @@ npm run dev:be
 ```
 Endpoint API tersedia di **http://127.0.0.1:3002** (`/health`, `/tickets`, `/reservations`, `/equipment`, `/workshops/:id/registrations`, `/registrations/:id`, `/auth/register`, `/auth/login`, `/reports/:id`, `/bookings`, `/shipments`).
 
-### 4. Jalankan Deploy Produksi Inventaris Toko (Modul 11 & 14)
+### 4. Deployment Online Inventaris Toko (Modul 11 & 14 — Vercel + Prisma Postgres)
+- **Frontend Online (React + Vite di Vercel):** https://inventaris-toko-aiko-119f.vercel.app (alias: https://inventaris-toko-beta.vercel.app)
+- **Backend API Online (NestJS 12 + Prisma 6 di Vercel Functions):** https://inventaris-toko-api-aiko-119f.vercel.app (Health Check: https://inventaris-toko-api-aiko-119f.vercel.app/health)
+- **Database Cloud:** Prisma Postgres (`DATABASE_URL` & `DATABASE_URL_POOLED`)
+
+Untuk menjalankan versi produksi lokal:
 ```powershell
 cd "WEEK 14/inventaris-web/inventaris-be"
 npx prisma migrate deploy
@@ -53,7 +58,7 @@ npm run build
 cd ..
 node start-inventaris-prod.cjs
 ```
-Buka **http://127.0.0.1:4175/** (frontend produksi Inventaris Toko) dan **http://127.0.0.1:3003/health** (backend NestJS + PostgreSQL `inventaris`). Blueprint deployment cloud juga tersedia pada `WEEK 14/inventaris-web/render.yaml` dan `WEEK 14/inventaris-web/inventaris-fe/vercel.json`.
+Buka **http://127.0.0.1:4175/** (frontend produksi lokal) dan **http://127.0.0.1:3003/health** (backend lokal).
 
 ### 5. Jalankan Mode Produksi Aplikasi Modul 02–13
 ```powershell

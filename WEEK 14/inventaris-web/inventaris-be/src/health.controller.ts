@@ -1,13 +1,22 @@
 import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
-import { SkipThrottle } from '@nestjs/throttler';
+import { SkipRateLimit } from './common/guards/rate-limit.guard.js';
 import { PrismaService } from './prisma/prisma.service.js';
 
-@SkipThrottle()
-@Controller('health')
+@SkipRateLimit()
+@Controller()
 export class HealthController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get()
+  root() {
+    return {
+      service: 'inventaris-be',
+      status: 'ok',
+      endpoints: ['/health', '/auth/register', '/auth/login', '/categories', '/products'],
+    };
+  }
+
+  @Get('health')
   async check() {
     try {
       await this.prisma.$queryRaw`SELECT 1`;

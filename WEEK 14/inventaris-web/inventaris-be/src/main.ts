@@ -1,8 +1,16 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import helmet from 'helmet';
+import type { RequestHandler } from 'express';
+import * as helmetNs from 'helmet';
+import type { HelmetOptions } from 'helmet';
 import { AppModule } from './app.module.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
+
+type HelmetFactory = (options?: Readonly<HelmetOptions>) => RequestHandler;
+const helmet: HelmetFactory =
+  typeof helmetNs === 'function'
+    ? (helmetNs as unknown as HelmetFactory)
+    : (helmetNs as unknown as { default: HelmetFactory }).default;
 
 function parseCorsOrigins(): string | string[] {
   const raw = process.env.CORS_ORIGIN?.trim();
@@ -24,7 +32,11 @@ function parseCorsOrigins(): string | string[] {
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  );
   app.enableCors({ origin: parseCorsOrigins() });
   app.useGlobalPipes(
     new ValidationPipe({
@@ -36,7 +48,11 @@ async function bootstrap() {
   app.useGlobalFilters(new HttpExceptionFilter());
 
   const port = Number(process.env.PORT || 3003);
-  const host = process.env.HOST || '127.0.0.1';
-  await app.listen(port, host);
+  if (process.env.VERCEL) {
+    await app.listen(port);
+  } else {
+    const host = process.env.HOST || '127.0.0.1';
+    await app.listen(port, host);
+  }
 }
 void bootstrap();

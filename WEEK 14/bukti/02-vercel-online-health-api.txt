@@ -1,0 +1,26 @@
+=== MODUL 14 — VERIFIKASI DEPLOYMENT ONLINE VERCEL (INVENTARIS TOKO) ===
+Frontend Produksi (Vercel CDN)   : https://inventaris-toko-aiko-119f.vercel.app
+Backend API (Vercel Functions)   : https://inventaris-toko-api-aiko-119f.vercel.app
+Database Cloud                   : Prisma Postgres (db.prisma.io / pooled.db.prisma.io)
+
+[1] Uji Akses Publik Frontend HTTPS
+    GET https://inventaris-toko-aiko-119f.vercel.app
+    Status  : HTTP 200 (text/html; charset=utf-8)
+    Server  : Vercel | Cache: HIT | HSTS: aktif
+
+[2] Uji Health Check Backend & Koneksi PostgreSQL Cloud
+    GET https://inventaris-toko-api-aiko-119f.vercel.app/       -> HTTP 200 {"service":"inventaris-be","status":"ok","endpoints":["/health","/auth/register","/auth/login","/categories","/products"]}
+    GET https://inventaris-toko-api-aiko-119f.vercel.app/health -> HTTP 200 {"status":"ok","service":"inventaris-be","database":"connected","timestamp":"2026-12-24T16:40:50.233Z"}
+    Header Helmet x-content-type-options      : nosniff
+    Header Helmet x-frame-options             : SAMEORIGIN
+    Header x-powered-by                       : <dihapus oleh helmet>
+    Header CORS access-control-allow-origin   : https://inventaris-toko-aiko-119f.vercel.app
+
+[3] Uji Proteksi JWT Guard & Autentikasi Produksi Online
+    GET /products (tanpa token)               -> HTTP 401 message="Unauthorized"
+    POST /auth/register (ani@example.com)   -> HTTP 201 (accessToken=eyJhbGciOiJIUz...<disamarkan>...0RzUIg)
+
+[4] Verifikasi Data Tersimpan di Prisma Postgres Cloud (API Publik)
+    GET /categories              -> HTTP 200 (3 kategori: Alat Tulis, Makanan Ringan, Minuman)
+    GET /products                -> HTTP 200 (4 produk aktif)
+    GET /products?lowStock=true  -> HTTP 200 (2 produk stok menipis: Pulpen Gel Hitam, Teh Botol Sosro)

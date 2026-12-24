@@ -1318,78 +1318,85 @@ def build_all():
             'Deployment Aplikasi Web (Inventaris Toko)',
             [
                 {
-                    'heading': 'A. Persiapan Build Produksi dan Konfigurasi Deployment',
+                    'heading': 'A. Arsitektur Deployment Online (Vercel + Prisma Postgres)',
                     'items': [
                         {
                             'type': 'p',
                             'text': (
-                                'Pada Modul 14, aplikasi yang di-deploy adalah project Inventaris Toko dari Modul 11 (WEEK 14/inventaris-web/) yang terdiri dari backend NestJS 12 + Prisma 6 + PostgreSQL (inventaris-be) dan frontend React + Vite (inventaris-fe). '
-                                'Sebelum dijalankan pada mode produksi, variabel lingkungan dipisahkan dari kode sumber melalui berkas .env.example (DATABASE_URL, JWT_SECRET acak, JWT_EXPIRES_IN, PORT, HOST, CORS_ORIGIN, serta VITE_API_URL) sementara file .env lokal dikecualikan lewat .gitignore. '
-                                'Backend dikompilasi melalui perintah npx prisma migrate deploy, npx prisma generate, dan npm run build menjadi bundel JavaScript di inventaris-be/dist/main.js, sedangkan frontend dikompilasi melalui npm run build (tsc -b && vite build) menghasilkan aset statis ter-hash di inventaris-fe/dist/.'
+                                'Pada Modul 14, aplikasi Inventaris Toko dari Modul 11 (WEEK 14/inventaris-web/) saya deploy secara online ke internet menggunakan platform Vercel untuk layanan frontend dan backend, serta Prisma Postgres pada Vercel Marketplace sebagai basis data PostgreSQL cloud. '
+                                'Aplikasi dipisah menjadi dua project produksi: inventaris-toko (React + Vite) yang disajikan melalui CDN HTTPS Vercel pada https://inventaris-toko-aiko-119f.vercel.app (alias https://inventaris-toko-beta.vercel.app), dan inventaris-toko-api (NestJS 12 + Prisma 6) yang berjalan pada Vercel Functions (Node.js 24.x, Fluid Compute) di https://inventaris-toko-api-aiko-119f.vercel.app (alias https://inventaris-toko-api.vercel.app).'
                             ),
                         },
                         {
                             'type': 'p',
                             'text': (
-                                'Untuk deployment lokal pada mode produksi, saya menyiapkan peladen statis SPA WEEK 14/inventaris-web/serve-fe-prod.mjs (port 4175) yang menyajikan hasil build inventaris-fe/dist lengkap dengan header Cache-Control immutable untuk aset JS/CSS serta fallback rute ke index.html, beserta skrip peluncur terpadu start-inventaris-prod.cjs yang menjalankan backend produksi (port 3003) dan frontend produksi secara bersamaan. '
-                                'Selain dijalankan secara lokal, saya juga menyertakan konfigurasi deployment cloud siap pakai berupa render.yaml (blueprint Web Service + PostgreSQL pada Render dengan preDeployCommand prisma migrate deploy dan healthCheckPath /health) serta inventaris-fe/vercel.json (SPA rewrite untuk Vercel).'
+                                'Sebelum deploy, seluruh konfigurasi rahasia dan alamat lingkungan dipisahkan dari kode sumber menggunakan Environment Variables di Vercel: DATABASE_URL (koneksi langsung untuk migrasi), DATABASE_URL_POOLED (koneksi ter-pool untuk trafik runtime fungsi serverless), JWT_SECRET terenkripsi acak 48-byte, JWT_EXPIRES_IN=1d, serta CORS_ORIGIN yang membatasi akses hanya untuk origin frontend produksi. '
+                                'Pada sisi frontend, VITE_API_URL diarahkan ke https://inventaris-toko-api-aiko-119f.vercel.app dan file inventaris-fe/vercel.json mengatur rewrite SPA ke /index.html. '
+                                'Pada prisma/schema.prisma ditambahkan binaryTargets = ["native", "rhel-openssl-3.0.x"] agar mesin Prisma berjalan di lingkungan Linux Vercel, sedangkan perintah instalasi menjalankan npm install && npx prisma migrate deploy sehingga kedua migrasi (init dan add_user) diterapkan otomatis ke database cloud.'
+                            ),
+                        },
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Saat uji runtime awal di Vercel, sempat muncul kendala ERR_REQUIRE_ESM karena paket @nestjs/throttler masih berformat CommonJS sementara seluruh paket @nestjs/* versi 12 sudah berformat ESM penuh. '
+                                'Masalah tersebut saya selesaikan dengan membuat guard pembatas permintaan murni ESM (RateLimitGuard pada src/common/guards/rate-limit.guard.ts) yang mempertahankan batas 10 permintaan per menit pada POST /auth/login beserta header X-RateLimit-Limit, X-RateLimit-Remaining, dan Retry-After saat 429, serta menyesuaikan pemanggilan helmet pada src/main.ts agar lolos kompilasi bundler TypeScript Vercel.'
                             ),
                         },
                         {
                             'type': 'img',
-                            'path': 'WEEK 14/bukti/01-inventaris-prod-login.png',
+                            'path': 'WEEK 14/bukti/01-vercel-online-login.png',
                             'caption': '',
                         },
                         {
                             'type': 'p',
                             'text': (
-                                'Pengujian endpoint kesehatan GET /health pada backend produksi port 3003 mengembalikan HTTP 200 OK dengan status database connected (memeriksa koneksi PostgreSQL lewat kueri SELECT 1 melalui Prisma). '
-                                'Header keamanan Helmet (x-content-type-options: nosniff dan penghapusan x-powered-by), ketersediaan bundel CSS dan JavaScript hasil build Vite di port 4175, serta keberadaan konfigurasi render.yaml dan vercel.json seluruhnya terverifikasi aktif.'
+                                'Pengujian langsung ke URL publik HTTPS menunjukkan frontend merespons HTTP 200 melalui CDN Vercel dengan header HSTS aktif, sedangkan GET https://inventaris-toko-api-aiko-119f.vercel.app/health mengembalikan HTTP 200 OK dengan status database connected terhadap Prisma Postgres cloud. '
+                                'Header keamanan Helmet (x-content-type-options: nosniff, x-frame-options: SAMEORIGIN, dan penghapusan x-powered-by), header CORS allowlist untuk origin frontend Vercel, serta penolakan 401 Unauthorized pada GET /products tanpa token seluruhnya aktif di lingkungan produksi online.'
                             ),
                         },
                         {
                             'type': 'img',
-                            'path': 'WEEK 14/bukti/02-inventaris-health-security.png',
+                            'path': 'WEEK 14/bukti/02-vercel-online-health-api.png',
                             'caption': '',
                         },
                     ],
                 },
                 {
-                    'heading': 'B. Verifikasi Operasional, Autentikasi, dan Persistensi Data Produksi',
+                    'heading': 'B. Verifikasi Fungsionalitas Aplikasi pada URL Publik',
                     'items': [
                         {
                             'type': 'p',
                             'text': (
-                                'Untuk memastikan aplikasi hasil build produksi bekerja stabil secara menyeluruh, proses backend produksi dihentikan lalu dinyalakan kembali pada proses baru (restart PID 39500 -> 38020), kemudian saya login kembali melalui antarmuka produksi di http://127.0.0.1:4175/ memakai akun ani@example.com. '
-                                'Seluruh kategori (Alat Tulis, Makanan Ringan, Minuman) dan empat produk inventaris beserta indikator stok menipis tetap termuat sempurna dari basis data PostgreSQL inventaris.'
+                                'Pengujian antarmuka dilakukan langsung pada https://inventaris-toko-aiko-119f.vercel.app menggunakan Chrome: saya mendaftarkan akun ani@example.com, masuk ke dashboard inventaris, menambahkan tiga kategori (Alat Tulis, Makanan Ringan, Minuman) serta empat produk contoh, lalu memuat ulang halaman (reload). '
+                                'Sesi autentikasi tetap aktif dan seluruh data kategori maupun produk tetap termuat dari basis data Prisma Postgres cloud.'
                             ),
                         },
                         {
                             'type': 'img',
-                            'path': 'WEEK 14/bukti/03-inventaris-prod-crud.png',
+                            'path': 'WEEK 14/bukti/03-vercel-online-dashboard.png',
                             'caption': '',
                         },
                         {
                             'type': 'p',
                             'text': (
-                                'Pemeriksaan langsung melalui Prisma Studio pada basis data inventaris mengonfirmasi bahwa tabel Category (3 baris), Product (4 baris), dan User (2 baris) tersinkronisasi dengan skema migrasi terakhir dan seluruh data produk tetap terjaga setelah restart layanan.'
+                                'Pengujian filter Stok menipis saja pada web online mengirim kueri GET /products?lowStock=true dengan header Authorization Bearer ke API Vercel dan menyaring tampilan secara tepat menjadi dua produk yang stoknya berada di bawah batas minimum (Pulpen Gel Hitam dengan stok 4 dan Teh Botol Sosro dengan stok 3).'
                             ),
                         },
                         {
                             'type': 'img',
-                            'path': 'WEEK 14/bukti/04-inventaris-prisma-studio.png',
+                            'path': 'WEEK 14/bukti/04-vercel-online-filter-menipis.png',
                             'caption': '',
                         },
                         {
                             'type': 'code',
-                            'title': 'Konfigurasi Deploy Cloud (render.yaml & vercel.json) serta Server Produksi Lokal (serve-fe-prod.mjs)',
+                            'title': 'Konfigurasi Runtime Cloud (PrismaService pooled, RateLimitGuard ESM & vercel.json)',
                             'code': (
-                                '# --- WEEK 14/inventaris-web/render.yaml ---\n'
-                                + read_text('WEEK 14/inventaris-web/render.yaml')
+                                '// --- WEEK 14/inventaris-web/inventaris-be/src/prisma/prisma.service.ts ---\n'
+                                + read_text('WEEK 14/inventaris-web/inventaris-be/src/prisma/prisma.service.ts')
+                                + '\n\n// --- WEEK 14/inventaris-web/inventaris-be/src/health.controller.ts ---\n'
+                                + read_text('WEEK 14/inventaris-web/inventaris-be/src/health.controller.ts')
                                 + '\n\n// --- WEEK 14/inventaris-web/inventaris-fe/vercel.json ---\n'
                                 + read_text('WEEK 14/inventaris-web/inventaris-fe/vercel.json')
-                                + '\n\n// --- WEEK 14/inventaris-web/serve-fe-prod.mjs ---\n'
-                                + read_text('WEEK 14/inventaris-web/serve-fe-prod.mjs')
                             ),
                         },
                     ],
