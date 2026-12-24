@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panduan Festival Film Kampus — Modul 02</title>
+    <link rel="stylesheet" href="/shared-ui.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header" id="atas">
+      <div class="container">
+        <a class="breadcrumb" href="/">← Kembali ke Daftar Modul</a>
+        <p class="eyebrow">Modul 02 · HTML Semantik &amp; Aksesibilitas Dasar</p>
+        <h1>Panduan Festival Film Kampus: Sinema Purwokerto 2026</h1>
+        <p class="subtitle">
+          Pemutaran karya film pendek mahasiswa pada 24–25 Oktober 2026 di Kampus Telkom University Purwokerto.
+        </p>
+        <nav class="festival-nav" aria-label="Navigasi bagian festival">
+          <a href="#program">Program</a>
+          <a href="#jadwal">Jadwal</a>
+          <a href="#lokasi">Lokasi</a>
+          <a href="./laporan.html">Formulir Koleksi Rusak →</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="program" class="card section-block" aria-labelledby="judul-program">
+        <h2 id="judul-program">Program Film Pilihan</h2>
+        <p class="subtitle" style="margin-bottom: 14px;">
+          Dua film unggulan yang diputar sepanjang akhir pekan festival beserta cuplikan singkat acara.
+        </p>
+
+        <div class="film-grid">
+          <article class="film-card">
+            <img
+              src="./assets/poster-senja.svg"
+              alt="Poster film Senja di Stasiun Lama bergambar siluet peron stasiun kereta dan matahari terbenam berwarna jingga"
+              width="360"
+              height="220"
+            />
+            <div class="film-body">
+              <h3>Senja di Stasiun Lama</h3>
+              <p class="film-meta">Drama · 21 Menit · Sutradara: Dimas Mahendra</p>
+              <p>
+                Di sore terakhir sebelum pindah ke luar kota, dua sahabat menyusuri peron stasiun lama untuk
+                mengembalikan gulungan film yang belum pernah sempat mereka cetak.
+              </p>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <img
+              src="./assets/poster-jembatan.svg"
+              alt="Poster film Di Balik Jembatan Serayu bergambar lengkungan jembatan putih di atas sungai biru malam hari"
+              width="360"
+              height="220"
+            />
+            <div class="film-body">
+              <h3>Di Balik Jembatan Serayu</h3>
+              <p class="film-meta">Dokumenter · 26 Menit · Sutradara: Larasati Putri</p>
+              <p>
+                Potret keseharian warga bantaran Sungai Serayu dan perubahan ruang sosial setelah pembangunan jalur
+                penghubung baru di pinggiran Purwokerto.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="video-box" style="margin-top: 20px;">
+          <h3>Cuplikan Festival</h3>
+          <video id="video-festival" controls preload="metadata" width="640" height="360">
+            <source src="./assets/cuplikan-festival.webm" type="video/webm" />
+            Browser Anda tidak mendukung pemutaran video HTML5.
+          </video>
+          <p class="video-summary">
+            <strong>Ringkasan teks video:</strong> Cuplikan berdurasi 6 detik ini menampilkan judul Sinema Purwokerto
+            2026, tanggal pelaksanaan 24–25 Oktober 2026, dan pengenalan singkat dua film utama yakni
+            <em>Senja di Stasiun Lama</em> serta <em>Di Balik Jembatan Serayu</em>.
+          </p>
+        </div>
+      </section>
+
+      <section id="jadwal" class="card section-block" aria-labelledby="judul-jadwal">
+        <h2 id="judul-jadwal">Jadwal Pemutaran</h2>
+        <div class="table-wrap">
+          <table>
+            <caption style="caption-side: top; text-align: left; font-weight: 600; margin-bottom: 8px; color: var(--muted);">
+              Empat sesi pemutaran dalam dua hari dan dua ruang (Waktu Indonesia Barat)
+            </caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Hari / Tanggal</th>
+                <th rowspan="2" scope="col">Jam</th>
+                <th colspan="2" scope="colgroup">Ruang Pemutaran</th>
+              </tr>
+              <tr>
+                <th scope="col">Auditorium Utama</th>
+                <th scope="col">Teater Mini</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th rowspan="2" scope="rowgroup">Sabtu, 24 Okt 2026</th>
+                <td>14.00 WIB</td>
+                <td>Senja di Stasiun Lama</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>16.30 WIB</td>
+                <td>—</td>
+                <td>Di Balik Jembatan Serayu</td>
+              </tr>
+              <tr>
+                <th rowspan="2" scope="rowgroup">Minggu, 25 Okt 2026</th>
+                <td>13.30 WIB</td>
+                <td>Di Balik Jembatan Serayu</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>16.00 WIB</td>
+                <td>—</td>
+                <td>Senja di Stasiun Lama</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="lokasi" class="card section-block" aria-labelledby="judul-lokasi">
+        <h2 id="judul-lokasi">Informasi Lokasi</h2>
+        <p>
+          <strong>Gedung IoT &amp; Auditorium Telkom University Purwokerto</strong><br />
+          Jl. D.I. Panjaitan No. 128, Purwokerto Selatan, Banyumas, Jawa Tengah.
+        </p>
+        <ul>
+          <li><strong>Auditorium Utama:</strong> Lantai 1 sisi barat, kapasitas 150 kursi dengan akses ramp kursi roda.</li>
+          <li><strong>Teater Mini:</strong> Lantai 2 dekat ruang baca, dapat diakses melalui tangga utama maupun lift timur.</li>
+          <li><strong>Registrasi Ulang:</strong> Dibuka 30 menit sebelum setiap jadwal pemutaran. Tiket gratis untuk mahasiswa.</li>
+        </ul>
+        <p style="margin-bottom: 0;">
+          <a href="#atas">Kembali ke atas halaman ↑</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container" style="padding-top: 0; padding-bottom: 0;">
+        Sinema Purwokerto 2026 · Panitia Festival Film Kampus · Disusun untuk Praktikum Pemrograman Web Modul 02.
+      </div>
+    </footer>
+  </body>
+</html>

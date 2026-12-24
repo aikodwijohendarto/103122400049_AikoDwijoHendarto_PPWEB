@@ -1,0 +1,17 @@
+=== EXPLAIN (ANALYZE, BUFFERS) — SESUDAH COMPOSITE INDEX ===
+Tabel: "Shipment" (10000 baris)
+
+SQL Aktual dari Prisma Log:
+SELECT "public"."Shipment"."id", "public"."Shipment"."trackingCode", "public"."Shipment"."status"::text, "public"."Shipment"."createdAt" FROM "public"."Shipment" WHERE "public"."Shipment"."status" = CAST($1::text AS "public"."ShipmentStatus") ORDER BY "public"."Shipment"."createdAt" DESC, "public"."Shipment"."id" DESC LIMIT $2 OFFSET $3
+Parameter: ["in_transit",20,0]
+
+Query Plan PostgreSQL:
+Limit  (cost=0.29..5.09 rows=20 width=55) (actual time=0.062..0.079 rows=20 loops=1)
+  Buffers: shared hit=7
+  ->  Index Scan using "Shipment_status_createdAt_id_idx" on "Shipment"  (cost=0.29..799.90 rows=3334 width=55) (actual time=0.060..0.073 rows=20 loops=1)
+        Index Cond: (status = ('in_transit'::cstring)::"ShipmentStatus")
+        Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=55
+Planning Time: 0.382 ms
+Execution Time: 0.113 ms

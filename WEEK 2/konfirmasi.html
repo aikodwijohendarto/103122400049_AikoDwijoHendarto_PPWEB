@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konfirmasi Laporan Koleksi Rusak — Modul 02</title>
+    <link rel="stylesheet" href="/shared-ui.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="breadcrumb" href="./laporan.html">← Kembali ke Formulir</a>
+        <p class="eyebrow">Modul 02 · Soal 2 · Parameter GET</p>
+        <h1>Konfirmasi Pengiriman Laporan</h1>
+        <p class="subtitle">Data di bawah ini dibaca langsung dari parameter URL yang dikirim oleh formulir.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Ringkasan Data Laporan</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Nilai Diterima</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-parameter"></tbody>
+          </table>
+        </div>
+
+        <div class="query-box" id="raw-url"></div>
+
+        <div class="row-actions" style="margin-top: 16px;">
+          <a class="btn btn-primary" style="text-decoration: none;" href="./laporan.html">Buat Laporan Baru</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./konfirmasi.js"></script>
+  </body>
+</html>

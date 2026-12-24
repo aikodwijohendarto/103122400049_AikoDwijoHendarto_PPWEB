@@ -1,0 +1,18 @@
+$ npm run test:e2e
+
+PASS WEEK 12/bookings/bookings.e2e-spec.ts (9.406 s)
+  Bookings API (E2E Supertest + PostgreSQL Uji)
+    √ alur pesan lalu baca: POST /bookings (201) -> GET /bookings/:id (200) (120 ms)
+    √ pemesanan ulang pada slot yang sama ditolak dengan 409 Conflict (106 ms)
+    √ input email tidak valid ditolak oleh ValidationPipe dengan 400 Bad Request (8 ms)
+    √ slot tidak ada dan booking tidak ada mengembalikan 404 Not Found (19 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        9.903 s
+Ran all test suites.
+
+
+> ppweb-praktikum-103122400049@1.0.0 test:e2e
+> jest --runInBand --config jest.e2e.cjs

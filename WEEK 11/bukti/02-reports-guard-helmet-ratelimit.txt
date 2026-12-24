@@ -1,0 +1,15 @@
+$ Uji API NestJS — Modul 11 Soal 2 (Laporan Perawatan: Guard, Ownership, Helmet, Rate Limit 8 req/60s)
+Token uji (mentor-1, mentor-2, kedaluwarsa) diterbitkan lokal via JwtService -> [disamarkan]
+
+[Req #1] Pemilik (mentor-1) GET /reports/1 -> 200 OK
+  Body: {"id":"1","ownerId":"mentor-1","summary":"Pengecekan panel listrik Gedung IoT lantai 2 selesai; MCB koridor timur diganti."}
+  Helmet Headers: x-content-type-options=nosniff | x-frame-options=SAMEORIGIN | x-powered-by=(dihapus Helmet)
+  RateLimit Headers: x-ratelimit-limit=8 | x-ratelimit-remaining=7
+[Req #2] Akun lain (mentor-2) GET /reports/1 -> 403 Forbidden | {"statusCode":403,"path":"/reports/1","message":"Anda tidak memiliki izin mengakses laporan milik akun lain"}
+[Req #3] Token kedaluwarsa GET /reports/1 -> 401 Unauthorized | {"statusCode":401,"path":"/reports/1","message":"Unauthorized"}
+[Req #4] Tanpa token GET /reports/1 -> 401 Unauthorized | {"statusCode":401,"path":"/reports/1","message":"Unauthorized"}
+[Req #5] ID tidak ditemukan GET /reports/99 -> 404 Not Found | {"statusCode":404,"path":"/reports/99","message":"Laporan perawatan dengan id \"99\" tidak ditemukan"}
+[Req #6] Uji batas rate limit GET /reports/1 -> 200 OK (remaining=2)
+[Req #7] Uji batas rate limit GET /reports/1 -> 200 OK (remaining=1)
+[Req #8] Uji batas rate limit GET /reports/1 -> 200 OK (remaining=0)
+[Req #9] Uji batas rate limit GET /reports/1 -> 429 Too Many Requests (retry-after=60s) | {"statusCode":429,"path":"/reports/1","message":"ThrottlerException: Too Many Requests"}

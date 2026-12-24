@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservasi Ruang Diskusi — Modul 09</title>
+    <link rel="stylesheet" href="/shared-ui.css" />
+    <style>
+      .res-grid {
+        display: grid;
+        grid-template-columns: minmax(290px, 380px) 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 780px) {
+        .res-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .log-entry {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        margin-bottom: 10px;
+        background: var(--surface-alt);
+        font-size: 0.88rem;
+      }
+      .log-entry pre {
+        margin: 6px 0 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-family: Consolas, monospace;
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="breadcrumb" href="/">← Kembali ke Daftar Modul</a>
+        <p class="eyebrow">Modul 09 · Soal 2 · NestJS CORS, DTO &amp; Exception Filter</p>
+        <h1>Reservasi Ruang Diskusi (Lintas Port)</h1>
+        <p class="subtitle">
+          Form ini dilayani pada origin <code>http://127.0.0.1:5173</code> dan mengirim permintaan lintas port ke NestJS API di <code>http://127.0.0.1:3002</code>.
+        </p>
+      </div>
+    </header>
+
+    <main class="container res-grid">
+      <section class="card">
+        <h2>Pesan Ruang R1 / R2</h2>
+        <div id="api-status" class="alert alert-info" hidden></div>
+
+        <form id="form-reservasi">
+          <div class="field">
+            <label for="ruang">Pilih Ruang</label>
+            <select id="ruang">
+              <option value="R1">Ruang Diskusi R1</option>
+              <option value="R2">Ruang Diskusi R2</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mulai">Waktu Mulai (ISO 8601)</label>
+            <input id="mulai" type="text" value="2026-11-10T09:00:00.000Z" />
+          </div>
+
+          <div class="field">
+            <label for="selesai">Waktu Selesai (ISO 8601)</label>
+            <input id="selesai" type="text" value="2026-11-10T10:00:00.000Z" />
+          </div>
+
+          <button type="submit" class="btn-primary">Kirim Reservasi</button>
+        </form>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
+
+        <h3>Cek Reservasi Berdasarkan ID</h3>
+        <div class="field">
+          <label for="cek-id">ID Reservasi</label>
+          <input id="cek-id" type="text" placeholder="Masukkan UUID atau id-tidak-ada" />
+        </div>
+        <button type="button" id="btn-cek" class="btn-secondary">Cek GET /reservations/:id</button>
+      </section>
+
+      <section class="card">
+        <h2>Riwayat Respons API (Lintas Port :5173 → :3002)</h2>
+        <p class="muted-note" style="margin-top: 0;">
+          Menampilkan status HTTP dan struktur JSON balasan langsung dari server NestJS.
+        </p>
+        <div id="riwayat-log"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./form-reservasi.js"></script>
+  </body>
+</html>

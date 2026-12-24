@@ -1,0 +1,26 @@
+$ Uji API NestJS — Modul 13 Soal 1 (POST /ai/classify-request) | PID 44252
+AI_MODE=mock | GROQ_API_KEY & Bearer Token uji -> [disamarkan]
+
+1) Pesan valid -> 200 OK
+{"category":"akun","urgency":"tinggi","summary":"Pengguna mengalami kendala tidak bisa masuk ke akun portal kampus."}
+
+2) Normalisasi kategori/urgensi asing (fallback lainnya & normal) -> 200 OK
+{"category":"lainnya","urgency":"normal","summary":"Pengguna menanyakan informasi umum yang berada di luar daftar kategori baku."}
+
+3) Normalisasi ringkasan kosong (fallback potongan pesan) -> 200 OK
+{"category":"jadwal","urgency":"rendah","summary":"Simulasi ringkasan kosong"}
+
+4) Pesan terlalu pendek setelah trim ("  ok  ") -> 400 Bad Request
+{"statusCode":400,"path":"/ai/classify-request","message":["Panjang message setelah trim harus antara 3 sampai 500 karakter"]}
+
+5) Permintaan tanpa Bearer token -> 401 Unauthorized
+{"statusCode":401,"path":"/ai/classify-request","message":"Unauthorized"}
+
+6) Respons provider JSON rusak -> 502 Bad Gateway
+{"statusCode":502,"path":"/ai/classify-request","message":"Respons dari provider AI bukan JSON yang valid"}
+
+7) Respons provider bukan objek JSON (array) -> 502 Bad Gateway
+{"statusCode":502,"path":"/ai/classify-request","message":"Respons dari provider AI harus berupa objek JSON"}
+
+8) Provider upstream gagal/timeout -> 502 Bad Gateway
+{"statusCode":502,"path":"/ai/classify-request","message":"Layanan provider AI gagal merespons permintaan klasifikasi"}

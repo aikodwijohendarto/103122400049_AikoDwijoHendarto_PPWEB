@@ -1,0 +1,38 @@
+[
+  {
+    "id": "p-01",
+    "judul": "Perpanjangan Jam Layanan Ruang Baca Saat Pekan UTS",
+    "kategori": "Layanan",
+    "isi": "Selama pekan Ujian Tengah Semester (12–23 Oktober 2026), ruang baca lantai 2 dibuka hingga pukul 20.00 WIB. Mahasiswa cukup menunjukkan KTM aktif di meja sirkulasi."
+  },
+  {
+    "id": "p-02",
+    "judul": "Prosedur Peminjaman Loker Penitipan Tas",
+    "kategori": "Layanan",
+    "isi": "Kunci loker dipinjamkan gratis di loket depan dengan menitipkan kartu identitas. Loker wajib dikosongkan kembali sebelum jam tutup perpustakaan setiap hari."
+  },
+  {
+    "id": "p-03",
+    "judul": "Penambahan 45 Buku Referensi Rekayasa Perangkat Lunak",
+    "kategori": "Koleksi",
+    "isi": "Koleksi terbaru mencakup arsitektur web modern, basis data PostgreSQL, pengujian otomatis, dan keamanan aplikasi. Seluruh buku sudah tersedia di rak 005.1 lantai 1."
+  },
+  {
+    "id": "p-04",
+    "judul": "Akses Jurnal Elektronik IEEE dan ACM dari Jaringan Kampus",
+    "kategori": "Koleksi",
+    "isi": "Mahasiswa dapat mengunduh artikel jurnal secara penuh melalui Wi-Fi kampus atau layanan OpenVPN perpustakaan menggunakan akun SSO mahasiswa."
+  },
+  {
+    "id": "p-05",
+    "judul": "Pelatihan Manajemen Sitasi Zotero untuk Tugas Akhir",
+    "kategori": "Kegiatan",
+    "isi": "Kelas praktik diselenggarakan pada Kamis, 29 Oktober 2026 pukul 13.00 WIB di Ruang Multimedia. Peserta disarankan membawa laptop dengan Zotero sudah terpasang."
+  },
+  {
+    "id": "p-06",
+    "judul": "Bedah Buku dan Diskusi Literasi Digital Mahasiswa",
+    "kategori": "Kegiatan",
+    "isi": "Komunitas Baca Kampus mengadakan diskusi terbuka setiap Jumat sore pukul 15.30 WIB di selasar perpustakaan. Pendaftaran dilakukan langsung di tempat."
+  }
+]

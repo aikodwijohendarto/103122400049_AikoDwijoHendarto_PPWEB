@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir Laporan Koleksi Rusak — Modul 02</title>
+    <link rel="stylesheet" href="/shared-ui.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="breadcrumb" href="/">← Kembali ke Daftar Modul</a>
+        <p class="eyebrow">Modul 02 · Soal 2 · Formulir HTML &amp; Validasi Bawaan</p>
+        <h1>Formulir Laporan Koleksi Rusak</h1>
+        <p class="subtitle">
+          Gunakan data contoh untuk mensimulasikan pelaporan kondisi buku perpustakaan. Form dikirim dengan metode GET ke halaman konfirmasi.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <form id="form-laporan" action="./konfirmasi.html" method="GET">
+        <div class="form-grid">
+          <fieldset>
+            <legend>Data Pelapor</legend>
+
+            <div class="field">
+              <label for="nama">Nama Lengkap *</label>
+              <input
+                id="nama"
+                name="nama"
+                type="text"
+                placeholder="Contoh: Dinda Maharani"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Pelapor *</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Contoh: dinda@example.org"
+                required
+              />
+            </div>
+
+            <div class="field" style="margin-bottom: 0;">
+              <label for="catatan">Catatan Kondisi</label>
+              <textarea
+                id="catatan"
+                name="catatan"
+                rows="4"
+                placeholder="Jelaskan letak halaman atau bagian buku yang rusak..."
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Kondisi Buku</legend>
+
+            <div class="field">
+              <label for="kode_buku">Kode Buku (Readonly)</label>
+              <input
+                id="kode_buku"
+                name="kode_buku"
+                type="text"
+                value="B-104"
+                readonly
+              />
+            </div>
+
+            <div class="field">
+              <label for="jenis_kerusakan">Jenis Kerusakan</label>
+              <select id="jenis_kerusakan" name="jenis_kerusakan" required>
+                <option value="Halaman Sobek">Halaman Sobek</option>
+                <option value="Jilid Lepas">Jilid Lepas</option>
+                <option value="Terkena Air">Terkena Air</option>
+                <option value="Coretan Tinta">Coretan Tinta</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">
+                Tingkat Kerusakan
+              </span>
+              <div class="radio-group">
+                <label class="radio-option" for="tingkat_ringan">
+                  <input
+                    id="tingkat_ringan"
+                    name="tingkat_kerusakan"
+                    type="radio"
+                    value="Ringan"
+                    checked
+                  />
+                  Ringan
+                </label>
+                <label class="radio-option" for="tingkat_berat">
+                  <input
+                    id="tingkat_berat"
+                    name="tingkat_kerusakan"
+                    type="radio"
+                    value="Berat"
+                  />
+                  Berat
+                </label>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 0;">
+              <label for="jumlah_halaman">Jumlah Halaman Rusak (1–50) *</label>
+              <input
+                id="jumlah_halaman"
+                name="jumlah_halaman"
+                type="number"
+                min="1"
+                max="50"
+                step="1"
+                placeholder="Masukkan angka 1 sampai 50"
+                required
+              />
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="row-actions">
+          <button type="submit" class="btn-primary">Kirim</button>
+          <button type="reset" class="btn-secondary">Reset</button>
+          <a class="btn btn-secondary" style="text-decoration: none;" href="./index.html">← Panduan Festival</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

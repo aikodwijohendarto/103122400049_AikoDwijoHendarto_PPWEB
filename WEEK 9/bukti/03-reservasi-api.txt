@@ -1,0 +1,14 @@
+$ Uji API NestJS — Modul 09 Soal 2 (Reservasi Ruang Diskusi) | PID 12088
+
+POST /reservations (waktu terbalik) -> 400 Bad Request
+{"statusCode":400,"path":"/reservations","message":"Waktu selesai (endAt) harus lebih akhir daripada waktu mulai (startAt)"}
+POST /reservations (R1 09:00-10:00) -> 201 Created
+{"id":"1007854c-274b-485f-85e3-97ba7e6af653","room":"R1","startAt":"2026-11-12T09:00:00.000Z","endAt":"2026-11-12T10:00:00.000Z"}
+POST /reservations (R1 bersebelahan 10:00-11:00) -> 201 Created
+{"id":"729f3b24-d12f-46e2-ae0b-24abb74b393d","room":"R1","startAt":"2026-11-12T10:00:00.000Z","endAt":"2026-11-12T11:00:00.000Z"}
+POST /reservations (konflik R1 09:30-10:30) -> 409 Conflict
+{"statusCode":409,"path":"/reservations","message":"Ruang R1 sudah dipesan pada rentang 2026-11-12T09:00:00.000Z hingga 2026-11-12T10:00:00.000Z"}
+POST /reservations (serentak ruang berbeda R2 09:30-10:30) -> 201 Created
+{"id":"1e72485b-7b19-45b4-821f-b2ed7d969cfb","room":"R2","startAt":"2026-11-12T09:30:00.000Z","endAt":"2026-11-12T10:30:00.000Z"}
+GET /reservations/id-tidak-terdaftar -> 404 Not Found
+{"statusCode":404,"path":"/reservations/id-tidak-terdaftar","message":"Reservasi dengan id \"id-tidak-terdaftar\" tidak ditemukan"}

@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EquipmentCategory {
+  audio
+  video
+  lighting
+}
+
+model Equipment {
+  id        String            @id @default(uuid())
+  code      String            @unique
+  name      String
+  category  EquipmentCategory
+  stock     Int               @default(0)
+  createdAt DateTime          @default(now())
+}
+
+enum AttendanceStatus {
+  pending
+  hadir
+  absen
+}
+
+model Workshop {
+  id            Int            @id @default(autoincrement())
+  title         String
+  createdAt     DateTime       @default(now())
+  registrations Registration[]
+}
+
+model Registration {
+  id               Int              @id @default(autoincrement())
+  workshopId       Int
+  participantEmail String
+  attendance       AttendanceStatus @default(pending)
+  createdAt        DateTime         @default(now())
+  workshop         Workshop         @relation(fields: [workshopId], references: [id], onDelete: Cascade)
+
+  @@unique([workshopId, participantEmail])
+}
+
+model MentorAccount {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Slot {
+  id       Int      @id @default(autoincrement())
+  label    String
+  startsAt DateTime
+  booking  Booking?
+}
+
+model Booking {
+  id           Int      @id @default(autoincrement())
+  slotId       Int      @unique
+  studentEmail String
+  createdAt    DateTime @default(now())
+  slot         Slot     @relation(fields: [slotId], references: [id], onDelete: Cascade)
+}
+
+enum ShipmentStatus {
+  pending
+  in_transit
+  delivered
+}
+
+model Shipment {
+  id           Int            @id @default(autoincrement())
+  trackingCode String         @unique
+  status       ShipmentStatus
+  createdAt    DateTime
+  notes        String
+
+  @@index([status, createdAt(sort: Desc), id(sort: Desc)])
+}

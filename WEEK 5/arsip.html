@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arsip Pengumuman Perpustakaan — Modul 05</title>
+    <link rel="stylesheet" href="/shared-ui.css" />
+    <style>
+      .arsip-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .arsip-card {
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .arsip-toggle {
+        width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 0;
+        border-radius: 0;
+        padding: 13px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink);
+      }
+      .arsip-toggle:hover {
+        background: var(--surface-alt);
+      }
+      .arsip-body {
+        display: none;
+        padding: 0 16px 14px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        background: #fafbfc;
+      }
+      .arsip-body p {
+        margin: 12px 0 0;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .sim-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.86rem;
+        color: var(--muted);
+        font-weight: 500;
+        margin: 0;
+      }
+      .sim-toggle input {
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="breadcrumb" href="/">← Kembali ke Daftar Modul</a>
+        <p class="eyebrow">Modul 05 · Soal 2 · Fetch API &amp; jQuery</p>
+        <h1>Arsip Pengumuman Perpustakaan</h1>
+        <p class="subtitle">
+          Memuat data dari pengumuman.json menggunakan Fetch API (async/await), memfilter kategori dan efek slide akordeon memakai jQuery.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="toolbar">
+          <div class="pill-bar" id="filter-kategori" style="margin-bottom: 0;">
+            <button type="button" class="pill active" data-kategori="Semua">Semua</button>
+            <button type="button" class="pill" data-kategori="Layanan">Layanan</button>
+            <button type="button" class="pill" data-kategori="Koleksi">Koleksi</button>
+            <button type="button" class="pill" data-kategori="Kegiatan">Kegiatan</button>
+            <button type="button" class="pill" data-kategori="Beasiswa">Beasiswa</button>
+          </div>
+          <label class="sim-toggle">
+            <input id="toggle-gagal" type="checkbox" />
+            Simulasi berkas JSON tidak tersedia (404)
+          </label>
+        </div>
+
+        <p id="jumlah-hasil" class="muted-note" style="margin: 0 0 12px;"></p>
+
+        <div id="status-memuat" class="alert alert-info" hidden>Memuat pengumuman dari server lokal...</div>
+
+        <div id="status-gagal" class="alert alert-error" role="alert" hidden>
+          <span id="pesan-gagal">Gagal memuat data pengumuman.</span>
+          <div style="margin-top: 10px;">
+            <button type="button" id="btn-coba-lagi" class="btn-primary">Coba Lagi</button>
+          </div>
+        </div>
+
+        <div id="status-kosong" class="alert alert-warn" hidden>
+          Tidak ada pengumuman pada kategori yang dipilih.
+        </div>
+
+        <div id="daftar-arsip" class="arsip-list"></div>
+
+        <div class="row-actions" style="margin-top: 16px;">
+          <a class="btn btn-secondary" style="text-decoration: none;" href="./kasir.html">← Soal 1: Kasir Helm</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./arsip.js"></script>
+  </body>
+</html>

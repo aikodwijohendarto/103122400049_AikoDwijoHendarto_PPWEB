@@ -1,0 +1,26 @@
+$ npm test
+
+PASS WEEK 12/bookings/bookings.service.spec.ts
+  BookingsService (Unit Test — Arrange-Act-Assert)
+    √ berhasil membuat booking baru ketika slot tersedia (3 ms)
+    √ melempar NotFoundException (404) ketika slot tidak ditemukan tanpa memanggil booking.create (7 ms)
+    √ melempar ConflictException (409) saat terjadi benturan pemesanan slot (Prisma P2002) (1 ms)
+    √ meneruskan galat tak terduga selain P2002 (5 ms)
+    √ mengembalikan detail booking saat id ditemukan dan melempar 404 saat id tidak ada (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        2.725 s, estimated 4 s
+Ran all test suites.
+
+
+> ppweb-praktikum-103122400049@1.0.0 test
+> jest --runInBand --coverage
+
+---------------------|---------|----------|---------|---------|-------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------|---------|----------|---------|---------|-------------------
+All files            |     100 |      100 |     100 |     100 |                   
+ bookings.service.ts |     100 |      100 |     100 |     100 |                   
+---------------------|---------|----------|---------|---------|-------------------

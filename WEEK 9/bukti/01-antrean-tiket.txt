@@ -1,0 +1,17 @@
+$ Uji API NestJS — Modul 09 Soal 1 (Antrean Servis Sepeda) | PID 12088 | 2026-12-24T10:27:31.434Z
+
+POST /tickets -> 201 Created
+{"id":"dc61d92e-7750-4255-b1a7-e8fadea2f8f1","owner":"Bima Saputra","bike":"Polygon Lipat 20\"","complaint":"Rem belakang kurang pakem","status":"menunggu","createdAt":"2026-12-24T10:27:31.470Z"}
+POST /tickets (kedua) -> 201 Created
+{"id":"f06ca103-698c-4148-8426-e8c2bbf569f8","owner":"Nadia Putri","bike":"Sepeda Gunung MTB","complaint":"Rantai sering selip di gigi 4","status":"menunggu","createdAt":"2026-12-24T10:27:31.472Z"}
+GET /tickets (urut paling lama) -> 200 OK
+Urutan pemilik: Bima Saputra -> Nadia Putri
+PATCH /tickets/dc61d92e-7750-4255-b1a7-e8fadea2f8f1 (lompat ke selesai) -> 409 Conflict
+{"statusCode":409,"path":"/tickets/dc61d92e-7750-4255-b1a7-e8fadea2f8f1","message":"Transisi status tidak valid dari \"menunggu\" ke \"selesai\". Urutan sah: menunggu -> dikerjakan -> selesai."}
+PATCH /tickets/dc61d92e-7750-4255-b1a7-e8fadea2f8f1 (menunggu -> dikerjakan) -> 200 OK
+{"id":"dc61d92e-7750-4255-b1a7-e8fadea2f8f1","owner":"Bima Saputra","bike":"Polygon Lipat 20\"","complaint":"Rem belakang kurang pakem","status":"dikerjakan","createdAt":"2026-12-24T10:27:31.470Z"}
+PATCH /tickets/dc61d92e-7750-4255-b1a7-e8fadea2f8f1 (dikerjakan -> selesai) -> 200 OK
+{"id":"dc61d92e-7750-4255-b1a7-e8fadea2f8f1","owner":"Bima Saputra","bike":"Polygon Lipat 20\"","complaint":"Rem belakang kurang pakem","status":"selesai","createdAt":"2026-12-24T10:27:31.470Z"}
+DELETE /tickets/dc61d92e-7750-4255-b1a7-e8fadea2f8f1 -> 204 No Content (body: 0 byte)
+GET /tickets/dc61d92e-7750-4255-b1a7-e8fadea2f8f1 (setelah dihapus) -> 404 Not Found
+{"statusCode":404,"path":"/tickets/dc61d92e-7750-4255-b1a7-e8fadea2f8f1","message":"Tiket servis dengan id \"dc61d92e-7750-4255-b1a7-e8fadea2f8f1\" tidak ditemukan"}

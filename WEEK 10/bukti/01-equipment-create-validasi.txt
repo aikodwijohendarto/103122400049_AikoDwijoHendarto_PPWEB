@@ -1,0 +1,14 @@
+$ Uji API NestJS + Prisma — Modul 10 Soal 1 (Inventaris Peralatan Studio) | Server #1 PID 12088
+
+POST /equipment (tanpa stock -> default 0) -> 201 Created
+{"id":"132256e9-9e24-40e9-a8a8-fab4fa71d095","code":"AUD-001","name":"Mikrofon Kondensor Rode","category":"audio","stock":0,"createdAt":"2026-12-24T10:27:31.496Z"}
+POST /equipment (video, stock 3) -> 201 Created
+{"id":"d0e6c70f-78f3-45fc-b8e9-1d8792406e9e","code":"VID-001","name":"Kamera Mirrorless Sony A7","category":"video","stock":3,"createdAt":"2026-12-24T10:27:31.503Z"}
+POST /equipment (lighting, stock 5) -> 201 Created
+{"id":"8029c427-2ed8-455a-85e9-2d696f1c126f","code":"LGT-001","name":"Lampu LED Panel Bi-Color","category":"lighting","stock":5,"createdAt":"2026-12-24T10:27:31.505Z"}
+POST /equipment (kode ganda AUD-001) -> 409 Conflict
+{"statusCode":409,"path":"/equipment","message":"Kode peralatan \"AUD-001\" sudah digunakan"}
+POST /equipment (stock negatif -2) -> 400 Bad Request
+{"statusCode":400,"path":"/equipment","message":["Stok tidak boleh bernilai negatif"]}
+POST /equipment (stock pecahan 1.5) -> 400 Bad Request
+{"statusCode":400,"path":"/equipment","message":["Stok harus berupa bilangan bulat"]}

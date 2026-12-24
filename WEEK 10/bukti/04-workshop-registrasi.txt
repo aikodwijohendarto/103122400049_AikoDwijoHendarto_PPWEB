@@ -1,0 +1,21 @@
+$ Uji API NestJS + Prisma — Modul 10 Soal 2 (Pendaftaran Lokakarya) | PID 43576
+Workshop Seed: id=1, title="Lokakarya Produksi Audio & Video Kampus"
+
+POST /workshops/1/registrations -> 201 Created
+{"id":1,"workshopId":1,"participantEmail":"peserta.satu@campus.ac.id","attendance":"pending","createdAt":"2026-12-24T10:27:34.462Z"}
+POST /workshops/1/registrations (ganda) -> 409 Conflict
+{"statusCode":409,"path":"/workshops/1/registrations","message":"Peserta \"peserta.satu@campus.ac.id\" sudah terdaftar pada lokakarya ini"}
+POST /workshops/999/registrations (lokakarya tidak ada) -> 404 Not Found
+{"statusCode":404,"path":"/workshops/999/registrations","message":"Lokakarya dengan id 999 tidak ditemukan"}
+
+PostgreSQL SEBELUM PATCH: [{"id":1,"workshopId":1,"participantEmail":"peserta.satu@campus.ac.id","attendance":"pending"}]
+PATCH /registrations/1 -> 200 OK
+{"id":1,"workshopId":1,"participantEmail":"peserta.satu@campus.ac.id","attendance":"hadir","createdAt":"2026-12-24T10:27:34.462Z"}
+PostgreSQL SESUDAH PATCH: [{"id":1,"workshopId":1,"participantEmail":"peserta.satu@campus.ac.id","attendance":"hadir"}]
+
+DELETE /registrations/1 -> 204 No Content (body: 0 byte)
+PostgreSQL SESUDAH DELETE: []
+PATCH /registrations/1 (P2025 -> 404) -> 404 Not Found
+{"statusCode":404,"path":"/registrations/1","message":"Pendaftaran dengan id 1 tidak ditemukan"}
+DELETE /registrations/1 (P2025 -> 404) -> 404 Not Found
+{"statusCode":404,"path":"/registrations/1","message":"Pendaftaran dengan id 1 tidak ditemukan"}

@@ -1,0 +1,19 @@
+$ Uji API NestJS — Modul 11 Soal 1 (Akun Portal Mentor: Bcrypt + JWT) | PID 43576
+JWT_SECRET dibaca dari environment backend (.env) -> [disamarkan]
+
+POST /auth/register -> 201 Created
+{"accessToken":"eyJhbGciOiJI...[disamarkan]","account":{"id":"125b2a1f-0ed5-4e64-bc49-039e6179c622","email":"mentor.aiko@campus.local"}}
+Verifikasi payload JWT: sub=125b2a1f-0ed5-4e64-bc49-039e6179c622 (sama dengan account.id), TTL=900 detik (15 menit)
+
+PostgreSQL > SELECT id, email, "passwordHash" FROM "MentorAccount";
+  id=125b2a1f-0ed5-4e64-bc49-039e6179c622 | email=mentor.aiko@campus.local | passwordHash=$2b$10$[disamarkan]
+  bcrypt.compare("SandiUji2026!", passwordHash) => true
+
+POST /auth/login (kredensial benar) -> 200 OK
+{"accessToken":"eyJhbGciOiJI...[disamarkan]","account":{"id":"125b2a1f-0ed5-4e64-bc49-039e6179c622","email":"mentor.aiko@campus.local"}}
+POST /auth/register (email duplikat) -> 409 Conflict
+{"statusCode":409,"path":"/auth/register","message":"Email sudah terdaftar"}
+POST /auth/login (kata sandi salah) -> 401 Unauthorized
+{"statusCode":401,"path":"/auth/login","message":"Email atau kata sandi salah"}
+POST /auth/login (email tidak terdaftar) -> 401 Unauthorized
+{"statusCode":401,"path":"/auth/login","message":"Email atau kata sandi salah"}

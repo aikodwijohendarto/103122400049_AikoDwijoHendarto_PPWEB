@@ -1,0 +1,19 @@
+$ Uji API NestJS — Modul 12 Soal 2 (Pagination Riwayat Pengiriman) | PID 43576
+
+Halaman 1: GET /shipments?status=in_transit&skip=0&take=5 -> 200 OK (count=5)
+  {"id":10000,"trackingCode":"SHP-010000","status":"in_transit","createdAt":"2026-01-04T11:20:00.000Z"}
+  {"id":9997,"trackingCode":"SHP-009997","status":"in_transit","createdAt":"2026-01-04T11:18:00.000Z"}
+  {"id":9994,"trackingCode":"SHP-009994","status":"in_transit","createdAt":"2026-01-04T11:17:00.000Z"}
+  {"id":9991,"trackingCode":"SHP-009991","status":"in_transit","createdAt":"2026-01-04T11:15:00.000Z"}
+  {"id":9988,"trackingCode":"SHP-009988","status":"in_transit","createdAt":"2026-01-04T11:14:00.000Z"}
+
+Halaman 2: GET /shipments?status=in_transit&skip=5&take=5 -> 200 OK (count=5)
+  {"id":9985,"trackingCode":"SHP-009985","status":"in_transit","createdAt":"2026-01-04T11:12:00.000Z"}
+  {"id":9982,"trackingCode":"SHP-009982","status":"in_transit","createdAt":"2026-01-04T11:11:00.000Z"}
+  {"id":9979,"trackingCode":"SHP-009979","status":"in_transit","createdAt":"2026-01-04T11:09:00.000Z"}
+  {"id":9976,"trackingCode":"SHP-009976","status":"in_transit","createdAt":"2026-01-04T11:08:00.000Z"}
+  {"id":9973,"trackingCode":"SHP-009973","status":"in_transit","createdAt":"2026-01-04T11:06:00.000Z"}
+
+Pemeriksaan irisan Halaman 1 & Halaman 2: 0 duplikat | Field "notes" tidak disertakan (select aktif).
+Validasi take=200 (>100) -> 400 Bad Request | {"statusCode":400,"path":"/shipments?take=200","message":["take maksimal 100"]}
+Validasi skip=-1 (<0) -> 400 Bad Request | {"statusCode":400,"path":"/shipments?skip=-1","message":["skip minimal 0"]}

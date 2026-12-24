@@ -1,0 +1,12 @@
+$ Verifikasi Deployment Lokal Hasil Build — Modul 14
+Backend Produksi: http://127.0.0.1:3002 (PID 44252)
+Frontend Produksi: http://127.0.0.1:4174 (dist/fe dilayani Express)
+
+GET http://127.0.0.1:3002/health -> 200 OK
+{"status":"ok","database":"connected","pid":44252}
+
+GET http://127.0.0.1:4174/ -> 200 OK (text/html; charset=utf-8)
+GET http://127.0.0.1:4174/WEEK%208/koperasi.html -> 200 OK (text/html; charset=utf-8)
+GET http://127.0.0.1:4174/WEEK%2013/draf.html -> 200 OK (text/html; charset=utf-8)
+GET http://127.0.0.1:4174/products -> 200 OK (application/json; charset=utf-8)
+GET http://127.0.0.1:4174/WEEK%205/pengumuman.json -> 404 Not Found (text/html; charset=utf-8)

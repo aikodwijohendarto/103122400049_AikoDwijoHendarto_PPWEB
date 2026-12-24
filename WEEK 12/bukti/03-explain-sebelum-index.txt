@@ -1,0 +1,22 @@
+=== EXPLAIN (ANALYZE, BUFFERS) — SEBELUM INDEX ===
+Tabel: "Shipment" (10000 baris)
+
+SQL Aktual dari Prisma Log:
+SELECT "public"."Shipment"."id", "public"."Shipment"."trackingCode", "public"."Shipment"."status"::text, "public"."Shipment"."createdAt" FROM "public"."Shipment" WHERE "public"."Shipment"."status" = CAST($1::text AS "public"."ShipmentStatus") ORDER BY "public"."Shipment"."createdAt" DESC, "public"."Shipment"."id" DESC LIMIT $2 OFFSET $3
+Parameter: ["in_transit",20,0]
+
+Query Plan PostgreSQL:
+Limit  (cost=453.39..453.44 rows=20 width=55) (actual time=1.695..1.697 rows=20 loops=1)
+  Buffers: shared hit=176
+  ->  Sort  (cost=453.39..461.72 rows=3334 width=55) (actual time=1.694..1.695 rows=20 loops=1)
+        Sort Key: "createdAt" DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=176
+        ->  Seq Scan on "Shipment"  (cost=0.00..364.67 rows=3334 width=55) (actual time=0.015..1.191 rows=3334 loops=1)
+              Filter: (status = ('in_transit'::cstring)::"ShipmentStatus")
+              Rows Removed by Filter: 6666
+              Buffers: shared hit=176
+Planning:
+  Buffers: shared hit=58
+Planning Time: 0.124 ms
+Execution Time: 1.708 ms

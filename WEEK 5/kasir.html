@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasir Penitipan Helm — Modul 05</title>
+    <link rel="stylesheet" href="/shared-ui.css" />
+    <style>
+      .kasir-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 760px) {
+        .kasir-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .total-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 14px;
+        padding: 12px 14px;
+        background: var(--primary-soft);
+        border: 1px solid #bfdbfe;
+        border-radius: 8px;
+        font-size: 1.05rem;
+      }
+      .tarif-info {
+        margin: 0 0 12px;
+        padding: 10px 12px;
+        background: var(--surface-alt);
+        border-radius: 8px;
+        font-size: 0.87rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="breadcrumb" href="/">← Kembali ke Daftar Modul</a>
+        <p class="eyebrow">Modul 05 · Soal 1 · JavaScript &amp; DOM</p>
+        <h1>Kasir Penitipan Helm</h1>
+        <p class="subtitle">
+          Catat penitipan helm dengan perhitungan tarif otomatis dan pembaruan daftar tanpa memuat ulang halaman.
+        </p>
+      </div>
+    </header>
+
+    <main class="container kasir-layout">
+      <section class="card">
+        <h2>Tambah Transaksi</h2>
+        <p class="tarif-info">
+          Tarif dasar: <strong>Rp3.000</strong> untuk 1–2 jam, ditambah <strong>Rp1.500/jam</strong> untuk jam berikutnya.
+          Rak besar menambah <strong>Rp2.000</strong> per transaksi.
+        </p>
+
+        <div id="pesan-kasir" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="form-kasir" novalidate>
+          <div class="field">
+            <label for="kode-tiket">Kode Tiket</label>
+            <input id="kode-tiket" type="text" placeholder="Contoh: HLM-01" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="durasi-jam">Durasi Penitipan (1–24 jam, bilangan bulat)</label>
+            <input id="durasi-jam" type="text" inputmode="decimal" placeholder="Contoh: 2 atau 3" />
+          </div>
+
+          <div class="field">
+            <label for="jenis-rak">Pilihan Rak</label>
+            <select id="jenis-rak">
+              <option value="biasa">Rak Biasa (+Rp0)</option>
+              <option value="besar">Rak Besar (+Rp2.000)</option>
+            </select>
+          </div>
+
+          <div class="row-actions">
+            <button type="submit" class="btn-primary">Tambah ke Daftar</button>
+            <a class="btn btn-secondary" style="text-decoration: none;" href="./arsip.html">Soal 2: Arsip →</a>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Daftar Transaksi Aktif</h2>
+        <div id="pesan-kosong" class="alert alert-info">
+          Belum ada transaksi penitipan helm. Masukkan data di formulir sebelah kiri untuk memulai.
+        </div>
+
+        <div class="table-wrap">
+          <table id="tabel-kasir">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kode Tiket</th>
+                <th>Durasi</th>
+                <th>Rak</th>
+                <th>Tarif</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-kasir"></tbody>
+          </table>
+        </div>
+
+        <div class="total-box">
+          <span>Total Semua Tagihan (<strong id="jumlah-transaksi">0</strong> transaksi)</span>
+          <strong id="total-tagihan">Rp0</strong>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./kasir.js"></script>
+  </body>
+</html>

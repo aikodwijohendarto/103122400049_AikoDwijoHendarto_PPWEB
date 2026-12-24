@@ -1,0 +1,15 @@
+$ Verifikasi Persistensi Setelah Restart Server NestJS
+Server #1 PID: 12088 (dihentikan) -> Server #2 PID: 43576 (dimulai ulang)
+
+GET /equipment (semua barang) -> 200 OK
+  {"id":"132256e9-9e24-40e9-a8a8-fab4fa71d095","code":"AUD-001","name":"Mikrofon Kondensor Rode","category":"audio","stock":0,"createdAt":"2026-12-24T10:27:31.496Z"}
+  {"id":"d0e6c70f-78f3-45fc-b8e9-1d8792406e9e","code":"VID-001","name":"Kamera Mirrorless Sony A7","category":"video","stock":3,"createdAt":"2026-12-24T10:27:31.503Z"}
+  {"id":"8029c427-2ed8-455a-85e9-2d696f1c126f","code":"LGT-001","name":"Lampu LED Panel Bi-Color","category":"lighting","stock":5,"createdAt":"2026-12-24T10:27:31.505Z"}
+
+GET /equipment?category=audio (filter DB) -> 200 OK
+  {"id":"132256e9-9e24-40e9-a8a8-fab4fa71d095","code":"AUD-001","name":"Mikrofon Kondensor Rode","category":"audio","stock":0,"createdAt":"2026-12-24T10:27:31.496Z"}
+
+PostgreSQL > SELECT id, code, name, category, stock FROM "Equipment" ORDER BY "createdAt" ASC;
+  {"id":"132256e9-9e24-40e9-a8a8-fab4fa71d095","code":"AUD-001","name":"Mikrofon Kondensor Rode","category":"audio","stock":0}
+  {"id":"d0e6c70f-78f3-45fc-b8e9-1d8792406e9e","code":"VID-001","name":"Kamera Mirrorless Sony A7","category":"video","stock":3}
+  {"id":"8029c427-2ed8-455a-85e9-2d696f1c126f","code":"LGT-001","name":"Lampu LED Panel Bi-Color","category":"lighting","stock":5}
