@@ -1,0 +1,42 @@
+=== MODUL 11 — PROJECT INVENTARIS TOKO (NestJS 12 + Prisma 6 + PostgreSQL) ===
+Migrasi Prisma aktif : 20261126051236_init, 20261224155158_add_user
+
+[1] GET /products (tanpa token)   -> HTTP 401 {"statusCode":401,"path":"/products","timestamp":"2026-12-24T15:55:45.407Z","message":{"message":"Unauthorized","statusCode":401}}
+[2] GET /categories (tanpa token) -> HTTP 401 {"statusCode":401,"path":"/categories","timestamp":"2026-12-24T15:55:45.410Z","message":{"message":"Unauthorized","statusCode":401}}
+[3] POST /auth/register (budi@example.com) -> HTTP 201
+    accessToken  : eyJhbGciOiJIUz...<disamarkan>...2dXNgI
+    JWT payload  : { sub: "889e970e-4970-452a-921f-3361c139b499", email: "budi@example.com", exp-iat: 86400s (1 hari) }
+    DB users row : email=budi@example.com, passwordHash=$2b$10$2nM...<salt-dan-digest-disamarkan> (prefix=$2b$10$)
+[4] POST /auth/login (benar)      -> HTTP 200 (accessToken=eyJhbGciOiJIUz...<disamarkan>...2dXNgI)
+[5] POST /auth/login (salah)      -> HTTP 401 message="Email atau password salah"
+[6] POST /auth/register (sama)    -> HTTP 409 message="Email sudah terdaftar"
+[7] POST /auth/register (pass 123)-> HTTP 400 message=["password must be longer than or equal to 8 characters"]
+[8] GET /products (Bearer valid)  -> HTTP 200 (items=0)
+[9] GET /products (token + "x")   -> HTTP 401 message="Unauthorized"
+    Header Helmet & CORS:
+      x-content-type-options      : nosniff
+      x-frame-options             : SAMEORIGIN
+      content-security-policy     : default-src 'self';base-uri 'self';font-src 'self' https: data:;form-act...
+      x-powered-by                : <dihapus oleh helmet>
+      access-control-allow-origin : http://127.0.0.1:4175
+
+--- Log Terminal LoggerMiddleware (Middleware berjalan sebelum Guard) ---
+  [Nest] 39500  - 24/12/2026, 22.55.45     LOG [HTTP] GET /health
+  [Nest] 39500  - 24/12/2026, 22.55.45     LOG [HTTP] GET /products
+  [Nest] 39500  - 24/12/2026, 22.55.45     LOG [HTTP] GET /categories
+  [Nest] 39500  - 24/12/2026, 22.55.45     LOG [HTTP] POST /auth/register
+  [Nest] 39500  - 24/12/2026, 22.55.45     LOG [HTTP] POST /auth/login
+
+--- [10] Uji Rate Limiting POST /auth/login (limit=10 / 60 detik / IP) ---
+  Percobaan  1 -> HTTP 401
+  Percobaan  2 -> HTTP 401
+  Percobaan  3 -> HTTP 401
+  Percobaan  4 -> HTTP 401
+  Percobaan  5 -> HTTP 401
+  Percobaan  6 -> HTTP 401
+  Percobaan  7 -> HTTP 401
+  Percobaan  8 -> HTTP 401
+  Percobaan  9 -> HTTP 401
+  Percobaan 10 -> HTTP 401
+  Percobaan 11 -> HTTP 429 (Retry-After: 60s)
+  Percobaan 12 -> HTTP 429 (Retry-After: 60s)

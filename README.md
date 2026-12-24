@@ -19,7 +19,7 @@ Program Studi S1 Rekayasa Perangkat Lunak · Fakultas Informatika · Telkom Univ
 | 11 | JWT Auth dan Keamanan Dasar | [WEEK 11](WEEK%2011/) | [PDF](WEEK%2011/Modul11_103122400049_Aiko%20Dwijo%20Hendarto.pdf) · [Word](WEEK%2011/Modul11_103122400049_Aiko%20Dwijo%20Hendarto.docx) | [Bukti](WEEK%2011/bukti/) |
 | 12 | Testing dan Optimisasi Performa | [WEEK 12](WEEK%2012/) | [PDF](WEEK%2012/Modul12_103122400049_Aiko%20Dwijo%20Hendarto.pdf) · [Word](WEEK%2012/Modul12_103122400049_Aiko%20Dwijo%20Hendarto.docx) | [Bukti](WEEK%2012/bukti/) |
 | 13 | Integrasi AI Berbasis API | [WEEK 13](WEEK%2013/) | [PDF](WEEK%2013/Modul13_103122400049_Aiko%20Dwijo%20Hendarto.pdf) · [Word](WEEK%2013/Modul13_103122400049_Aiko%20Dwijo%20Hendarto.docx) | [Bukti](WEEK%2013/bukti/) |
-| 14 | Deployment Lokal Aplikasi Web | [WEEK 14](WEEK%2014/) | [PDF](WEEK%2014/Modul14_103122400049_Aiko%20Dwijo%20Hendarto.pdf) · [Word](WEEK%2014/Modul14_103122400049_Aiko%20Dwijo%20Hendarto.docx) | [Bukti](WEEK%2014/bukti/) |
+| 14 | Deployment Aplikasi Web (Inventaris Toko) | [WEEK 14](WEEK%2014/) | [PDF](WEEK%2014/Modul14_103122400049_Aiko%20Dwijo%20Hendarto.pdf) · [Word](WEEK%2014/Modul14_103122400049_Aiko%20Dwijo%20Hendarto.docx) | [Bukti](WEEK%2014/bukti/) |
 
 ## Cara Menjalankan Secara Lokal
 
@@ -43,14 +43,26 @@ npm run dev:be
 ```
 Endpoint API tersedia di **http://127.0.0.1:3002** (`/health`, `/tickets`, `/reservations`, `/equipment`, `/workshops/:id/registrations`, `/registrations/:id`, `/auth/register`, `/auth/login`, `/reports/:id`, `/bookings`, `/shipments`).
 
-### 4. Jalankan Mode Produksi Lokal (Modul 14)
+### 4. Jalankan Deploy Produksi Inventaris Toko (Modul 11 & 14)
+```powershell
+cd "WEEK 14/inventaris-web/inventaris-be"
+npx prisma migrate deploy
+npm run build
+cd "../inventaris-fe"
+npm run build
+cd ..
+node start-inventaris-prod.cjs
+```
+Buka **http://127.0.0.1:4175/** (frontend produksi Inventaris Toko) dan **http://127.0.0.1:3003/health** (backend NestJS + PostgreSQL `inventaris`). Blueprint deployment cloud juga tersedia pada `WEEK 14/inventaris-web/render.yaml` dan `WEEK 14/inventaris-web/inventaris-fe/vercel.json`.
+
+### 5. Jalankan Mode Produksi Aplikasi Modul 02–13
 ```powershell
 npm run build
 npm run start:prod
 ```
 Buka **http://127.0.0.1:4174/** (frontend hasil build) dan **http://127.0.0.1:3002/health** (backend NestJS).
 
-### 5. Jalankan Pengujian Otomatis (Modul 12)
+### 6. Jalankan Pengujian Otomatis (Modul 12)
 ```powershell
 npm test
 npm run test:e2e

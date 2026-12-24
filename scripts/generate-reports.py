@@ -1024,6 +1024,79 @@ def build_all():
                         },
                     ],
                 },
+                {
+                    'heading': 'C. Implementasi JWT Auth dan Keamanan Dasar pada Project Inventaris Toko',
+                    'items': [
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Selain kedua soal di atas, saya juga menerapkan seluruh tahapan Modul 11 pada project utama Inventaris Toko (WEEK 14/inventaris-web/) berbasis NestJS 12 (ESM), Prisma 6.19.3, PostgreSQL, dan React Vite. '
+                                'Pada sisi basis data, model User ditambahkan ke prisma/schema.prisma dengan kolom id UUID, email unik, passwordHash, serta pemetaan tabel @@map("users"), lalu diterapkan melalui migrasi add_user. '
+                                'Konfigurasi JWT_SECRET dibaca melalui @nestjs/config dengan fungsi validateEnv yang menerapkan pola fail-fast agar server menolak berjalan jika secret belum diisi di .env.'
+                            ),
+                        },
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Autentikasi dijalankan oleh AuthModule (POST /auth/register dan POST /auth/login) menggunakan hashing bcrypt (cost factor 10) dan JwtService.sign({ sub, email }) bermasa berlaku 1 hari (86.400 detik). '
+                                'Seluruh endpoint /categories dan /products diproteksi dengan @UseGuards(JwtAuthGuard) yang memicu JwtStrategy untuk memverifikasi tanda tangan, masa berlaku token, serta memastikan akun masih terdaftar di tabel users. '
+                                'Untuk pencatatan request dan keamanan dasar, saya menambahkan LoggerMiddleware (berjalan sebelum Guard), helmet() untuk memasang header keamanan dan menghapus X-Powered-By, CORS allowlist, serta ThrottlerGuard dengan batas 10 permintaan per menit pada POST /auth/login.'
+                            ),
+                        },
+                        {
+                            'type': 'img',
+                            'path': 'WEEK 11/bukti/03-inventaris-auth-guard-security.png',
+                            'caption': '',
+                        },
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Pada sisi antarmuka React (inventaris-fe/src/), saya menambahkan halaman AuthPage.tsx untuk mode Masuk dan Daftar Akun, helper penyimpanan sesi di auth.ts (localStorage), serta pembaruan api.ts agar menyisipkan header Authorization: Bearer secara otomatis pada request selain /auth/*. '
+                                'Saat login memakai kata sandi yang salah, pesan galat "Email atau password salah" langsung muncul pada kotak peringatan merah.'
+                            ),
+                        },
+                        {
+                            'type': 'img',
+                            'path': 'WEEK 11/bukti/04-inventaris-login-error.png',
+                            'caption': '',
+                        },
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Setelah mendaftar dengan akun baru (ani@example.com), pengguna diarahkan ke halaman Inventaris Toko dengan alamat email dan tombol Logout di bilah atas. '
+                                'Seluruh fitur kategori (Alat Tulis, Makanan Ringan, Minuman) dan produk beserta penanda stok menipis berjalan normal dan tetap tersimpan ketika halaman dimuat ulang.'
+                            ),
+                        },
+                        {
+                            'type': 'img',
+                            'path': 'WEEK 11/bukti/05-inventaris-dashboard-auth.png',
+                            'caption': '',
+                        },
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Sebagai pengujian penanganan sesi tidak valid, nilai inventaris_token di localStorage saya ubah satu karakter lalu halaman dimuat ulang. '
+                                'Server membalas 401 Unauthorized, sehingga api.ts otomatis menghapus sesi di localStorage, memicu event auth:unauthorized, dan mengembalikan pengguna ke halaman Masuk dengan pesan "Sesi berakhir, silakan login lagi".'
+                            ),
+                        },
+                        {
+                            'type': 'img',
+                            'path': 'WEEK 11/bukti/06-inventaris-session-expired.png',
+                            'caption': '',
+                        },
+                        {
+                            'type': 'code',
+                            'title': 'AuthService, JwtStrategy & LoggerMiddleware pada Inventaris Toko (WEEK 14/inventaris-web/inventaris-be/src/)',
+                            'code': (
+                                read_text('WEEK 14/inventaris-web/inventaris-be/src/auth/auth.service.ts')
+                                + '\n\n// --- auth/strategies/jwt.strategy.ts ---\n'
+                                + read_text('WEEK 14/inventaris-web/inventaris-be/src/auth/strategies/jwt.strategy.ts')
+                                + '\n\n// --- common/middleware/logger.middleware.ts ---\n'
+                                + read_text('WEEK 14/inventaris-web/inventaris-be/src/common/middleware/logger.middleware.ts')
+                            ),
+                        },
+                    ],
+                },
             ],
         ),
         # ---------------- MODUL 12 ----------------
@@ -1242,56 +1315,82 @@ def build_all():
         (
             14,
             '14',
-            'Deployment Lokal Aplikasi Web',
+            'Deployment Aplikasi Web (Inventaris Toko)',
             [
                 {
-                    'heading': 'A. Build Produksi dan Menjalankan Layanan Lokal',
+                    'heading': 'A. Persiapan Build Produksi dan Konfigurasi Deployment',
                     'items': [
                         {
                             'type': 'p',
                             'text': (
-                                'Pada Modul 14, seluruh aplikasi frontend dan backend dikompilasi menjadi bundel produksi melalui perintah npm run build yang menghasilkan berkas frontend di dist/fe dan backend JavaScript di dist/be. '
-                                'Untuk menyajikan aplikasi hasil build secara lokal, saya membuat server Express pada WEEK 14/web-server.mjs (port 4174) dan skrip peluncur terpadu WEEK 14/start-prod.cjs yang menjalankan backend NestJS (port 3002) bersama server frontend produksi secara bersamaan.'
+                                'Pada Modul 14, aplikasi yang di-deploy adalah project Inventaris Toko dari Modul 11 (WEEK 14/inventaris-web/) yang terdiri dari backend NestJS 12 + Prisma 6 + PostgreSQL (inventaris-be) dan frontend React + Vite (inventaris-fe). '
+                                'Sebelum dijalankan pada mode produksi, variabel lingkungan dipisahkan dari kode sumber melalui berkas .env.example (DATABASE_URL, JWT_SECRET acak, JWT_EXPIRES_IN, PORT, HOST, CORS_ORIGIN, serta VITE_API_URL) sementara file .env lokal dikecualikan lewat .gitignore. '
+                                'Backend dikompilasi melalui perintah npx prisma migrate deploy, npx prisma generate, dan npm run build menjadi bundel JavaScript di inventaris-be/dist/main.js, sedangkan frontend dikompilasi melalui npm run build (tsc -b && vite build) menghasilkan aset statis ter-hash di inventaris-fe/dist/.'
+                            ),
+                        },
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Untuk deployment lokal pada mode produksi, saya menyiapkan peladen statis SPA WEEK 14/inventaris-web/serve-fe-prod.mjs (port 4175) yang menyajikan hasil build inventaris-fe/dist lengkap dengan header Cache-Control immutable untuk aset JS/CSS serta fallback rute ke index.html, beserta skrip peluncur terpadu start-inventaris-prod.cjs yang menjalankan backend produksi (port 3003) dan frontend produksi secara bersamaan. '
+                                'Selain dijalankan secara lokal, saya juga menyertakan konfigurasi deployment cloud siap pakai berupa render.yaml (blueprint Web Service + PostgreSQL pada Render dengan preDeployCommand prisma migrate deploy dan healthCheckPath /health) serta inventaris-fe/vercel.json (SPA rewrite untuk Vercel).'
                             ),
                         },
                         {
                             'type': 'img',
-                            'path': 'WEEK 14/bukti/01-beranda-produksi.png',
+                            'path': 'WEEK 14/bukti/01-inventaris-prod-login.png',
                             'caption': '',
                         },
                         {
                             'type': 'p',
                             'text': (
-                                'Pengujian endpoint kesehatan GET /health mengembalikan status 200 OK dengan keterangan database connected (menjalankan SELECT 1 lewat Prisma ke PostgreSQL lokal). '
-                                'Seluruh halaman utama, halaman React hasil build, API produk mock, serta berkas JSON arsip berhasil dilayani dari server produksi port 4174 dengan status HTTP 200.'
+                                'Pengujian endpoint kesehatan GET /health pada backend produksi port 3003 mengembalikan HTTP 200 OK dengan status database connected (memeriksa koneksi PostgreSQL lewat kueri SELECT 1 melalui Prisma). '
+                                'Header keamanan Helmet (x-content-type-options: nosniff dan penghapusan x-powered-by), ketersediaan bundel CSS dan JavaScript hasil build Vite di port 4175, serta keberadaan konfigurasi render.yaml dan vercel.json seluruhnya terverifikasi aktif.'
                             ),
                         },
                         {
                             'type': 'img',
-                            'path': 'WEEK 14/bukti/02-health-dan-aset.png',
+                            'path': 'WEEK 14/bukti/02-inventaris-health-security.png',
                             'caption': '',
                         },
                     ],
                 },
                 {
-                    'heading': 'B. Verifikasi Interaksi Aplikasi Hasil Build',
+                    'heading': 'B. Verifikasi Operasional, Autentikasi, dan Persistensi Data Produksi',
                     'items': [
                         {
                             'type': 'p',
                             'text': (
-                                'Sebagai pemeriksaan akhir setelah deploy lokal, saya membuka halaman Simulasi Belanja Koperasi dari server produksi port 4174 lalu menambahkan Buku Tulis Kampus dan Air Mineral 600ml ke keranjang. '
-                                'Bundel JavaScript hasil build Vite berjalan lancar, permintaan /products berhasil dimuat, dan total belanja langsung terhitung Rp11.000.'
+                                'Untuk memastikan aplikasi hasil build produksi bekerja stabil secara menyeluruh, proses backend produksi dihentikan lalu dinyalakan kembali pada proses baru (restart PID 39500 -> 38020), kemudian saya login kembali melalui antarmuka produksi di http://127.0.0.1:4175/ memakai akun ani@example.com. '
+                                'Seluruh kategori (Alat Tulis, Makanan Ringan, Minuman) dan empat produk inventaris beserta indikator stok menipis tetap termuat sempurna dari basis data PostgreSQL inventaris.'
                             ),
                         },
                         {
                             'type': 'img',
-                            'path': 'WEEK 14/bukti/03-uji-produksi-koperasi.png',
+                            'path': 'WEEK 14/bukti/03-inventaris-prod-crud.png',
+                            'caption': '',
+                        },
+                        {
+                            'type': 'p',
+                            'text': (
+                                'Pemeriksaan langsung melalui Prisma Studio pada basis data inventaris mengonfirmasi bahwa tabel Category (3 baris), Product (4 baris), dan User (2 baris) tersinkronisasi dengan skema migrasi terakhir dan seluruh data produk tetap terjaga setelah restart layanan.'
+                            ),
+                        },
+                        {
+                            'type': 'img',
+                            'path': 'WEEK 14/bukti/04-inventaris-prisma-studio.png',
                             'caption': '',
                         },
                         {
                             'type': 'code',
-                            'title': 'Server produksi lokal hasil build (WEEK 14/web-server.mjs)',
-                            'code': read_text('WEEK 14/web-server.mjs'),
+                            'title': 'Konfigurasi Deploy Cloud (render.yaml & vercel.json) serta Server Produksi Lokal (serve-fe-prod.mjs)',
+                            'code': (
+                                '# --- WEEK 14/inventaris-web/render.yaml ---\n'
+                                + read_text('WEEK 14/inventaris-web/render.yaml')
+                                + '\n\n// --- WEEK 14/inventaris-web/inventaris-fe/vercel.json ---\n'
+                                + read_text('WEEK 14/inventaris-web/inventaris-fe/vercel.json')
+                                + '\n\n// --- WEEK 14/inventaris-web/serve-fe-prod.mjs ---\n'
+                                + read_text('WEEK 14/inventaris-web/serve-fe-prod.mjs')
+                            ),
                         },
                     ],
                 },
